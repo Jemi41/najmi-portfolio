@@ -57,11 +57,11 @@ export const PROJECTS = [
     title: 'Songket-AI',
     role: 'Final Year Project, in progress',
     summary:
-      'A deep learning image classifier that looks at a piece of Terengganu songket and names its motif. I built the dataset myself and trained five CNN architectures on it.',
+      'A deep learning image classifier that predicts which of eight classes a Terengganu songket motif belongs to. I built the dataset myself and trained five CNN architectures on it.',
     points: [],
     lists: [
       {
-        title: 'Eight motifs it learns',
+        title: 'Eight motif classes',
         items: ['Bunga Cermai', 'Biji Peria', 'Tampuk Manggis', 'Bunga Pecah Empat', 'Bunga Pecah Lapan', 'Pucuk Rebung', 'Bunga Tanjung', 'Bunga Cendawan'],
       },
       {
@@ -74,7 +74,7 @@ export const PROJECTS = [
       { title: 'Verify', detail: 'Lembaga Muzium Negeri Terengganu, the state museum board, verified the dataset.' },
       { title: 'Prepare', detail: 'Preprocessing, augmentation and masking get the images ready for training.' },
       { title: 'Train', detail: 'The same task is trained on five different CNN architectures.' },
-      { title: 'Predict', detail: 'Given a songket image, the model predicts which of the eight motifs it shows.' },
+      { title: 'Predict', detail: 'Given a new songket image, the model predicts which of the eight classes its motif belongs to.' },
     ],
     stack: ['CNN', 'Deep Learning', 'Computer Vision'],
     repo: 'https://github.com/Jemi41/Songket-AI',
