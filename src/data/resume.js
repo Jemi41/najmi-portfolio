@@ -10,7 +10,7 @@ export const PROFILE = {
   intro:
     'I’m a final-year Computer Engineering student at Universiti Teknikal Malaysia Melaka (UTeM). I build computer vision, web and IoT systems, and I’ve led two award-winning project teams.',
   seeking:
-    'I finish in January 2027 and I’m looking for a graduate role in software engineering, machine learning or IoT.',
+    'I finish in January 2027 and I’m looking for a graduate role in AI, data analysis or semiconductor engineering.',
 };
 
 export const image = (name) => `${import.meta.env.BASE_URL}images/${name}.webp`;
@@ -162,30 +162,6 @@ export const CERTIFICATE = {
 // `used` lists where each skill was applied, by project, job or certificate id.
 export const SKILLS = [
   {
-    group: 'Programming',
-    items: [
-      { name: 'Python', used: ['checkout', 'teja'] },
-      { name: 'PHP', used: ['grounded'] },
-      { name: 'C' },
-      { name: 'C++' },
-      { name: 'SQL' },
-      { name: 'R' },
-      { name: 'MATLAB' },
-    ],
-  },
-  {
-    group: 'Web',
-    items: [
-      { name: 'Flask', used: ['checkout', 'teja'] },
-      { name: 'React.js', used: ['checkout'] },
-      { name: 'CakePHP', used: ['grounded'] },
-      { name: 'HTML' },
-      { name: 'CSS' },
-      { name: 'MySQL' },
-      { name: 'Git', used: ['grounded'] },
-    ],
-  },
-  {
     group: 'Machine learning and data',
     items: [
       { name: 'Machine Learning', used: ['checkout', 'songket'] },
@@ -207,6 +183,30 @@ export const SKILLS = [
       { name: 'Arduino' },
       { name: 'Raspberry Pi' },
       { name: 'Cadence Virtuoso' },
+    ],
+  },
+  {
+    group: 'Programming',
+    items: [
+      { name: 'Python', used: ['checkout', 'teja'] },
+      { name: 'PHP', used: ['grounded'] },
+      { name: 'C' },
+      { name: 'C++' },
+      { name: 'SQL' },
+      { name: 'R' },
+      { name: 'MATLAB' },
+    ],
+  },
+  {
+    group: 'Web',
+    items: [
+      { name: 'Flask', used: ['checkout', 'teja'] },
+      { name: 'React.js', used: ['checkout'] },
+      { name: 'CakePHP', used: ['grounded'] },
+      { name: 'HTML' },
+      { name: 'CSS' },
+      { name: 'MySQL' },
+      { name: 'Git', used: ['grounded'] },
     ],
   },
   {
