@@ -13,7 +13,7 @@ export default function Activities() {
   return (
     <section id="activities" className="py-20 sm:py-28">
       <div className="shell flex items-end justify-between gap-6">
-        <h2 className="section-title">Basketball and exchange</h2>
+        <h2 className="section-title">Extracurricular</h2>
         <div className="hidden gap-2 sm:flex">
           <button type="button" aria-label="Previous photos" className={arrow} onClick={() => slide(-1)}>
             <ArrowLeft size={20} />
