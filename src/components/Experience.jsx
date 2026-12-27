@@ -1,3 +1,4 @@
+import flash from '../lib/flash';
 import useInView from '../lib/useInView';
 import { EXPERIENCE, TIMELINE } from '../data/resume';
 
@@ -75,8 +76,7 @@ export default function Experience() {
   const pick = (id) => {
     const entry = document.getElementById(`entry-${id}`);
     entry.scrollIntoView({ block: 'center' });
-    entry.classList.remove('flash');
-    requestAnimationFrame(() => entry.classList.add('flash'));
+    flash(entry);
   };
 
   return (

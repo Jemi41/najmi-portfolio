@@ -29,7 +29,7 @@ export default function Education() {
             </div>
           </article>
         ))}
-        <div className="grid gap-4 md:grid-cols-[13rem_1fr] md:gap-8">
+        <div id="entry-certificate" className="-m-4 grid gap-4 rounded-2xl p-4 md:grid-cols-[13rem_1fr] md:gap-8">
           <h3 className="text-muted">Certification</h3>
           <p>
             <span className="block text-lg font-bold">{CERTIFICATE.title}</span>
