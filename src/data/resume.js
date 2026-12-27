@@ -234,13 +234,10 @@ export const ACTIVITIES = [
   { src: image('ncbl'), title: 'National Community Basketball League', detail: 'Champion, 2022', alt: 'Players contesting the ball in a National Community Basketball League game', ratio: 'aspect-[2/3]' },
   { src: image('exchange-sriwijaya'), title: 'Universitas Sriwijaya, Indonesia', detail: 'One-semester exchange', alt: 'Najmi in traditional dress in front of the Sriwijaya sign', ratio: 'aspect-[3/2]' },
   { src: image('vaccination'), title: 'COVID-19 vaccination centres', detail: 'Volunteer, Ministry of Health Malaysia, Jun to Oct 2021', alt: 'Seven vaccination centre volunteers and staff in face masks, most in blue vests', ratio: 'aspect-[4/3]' },
+  { src: image('hari-sukan'), title: 'Hari Sukan Negara', detail: '3-on-3 basketball champion for Perlis, 2021', alt: 'Two players holding up their gold medals in front of a basketball hoop', ratio: 'aspect-[3/4]' },
   { src: image('ssl'), title: 'Supersports League', detail: 'First Runner-Up, 2023', alt: 'The basketball team holding their medals and trophy', ratio: 'aspect-[4/3]' },
   { src: image('masum'), title: 'MASUM 2022', detail: 'Represented UniMAP in basketball', alt: 'The basketball team posing on court', ratio: 'aspect-square' },
   { src: image('exchange-talk'), title: 'Exchange programme', detail: 'Palembang, Indonesia', alt: 'Najmi smiling while speaking to an audience', ratio: 'aspect-[3/2]' },
-];
-
-export const MORE_ACTIVITIES = [
-  'Hari Sukan Negara 3-on-3 basketball champion for Perlis, 2021',
 ];
 
 export const LANGUAGES = 'Malay (native), English (professional working)';

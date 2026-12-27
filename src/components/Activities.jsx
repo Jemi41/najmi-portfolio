@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { ACTIVITIES, MORE_ACTIVITIES } from '../data/resume';
+import { ACTIVITIES } from '../data/resume';
 
 export default function Activities() {
   const strip = useRef(null);
@@ -39,11 +39,6 @@ export default function Activities() {
               </figcaption>
             </figure>
           </li>
-        ))}
-      </ul>
-      <ul className="shell mt-6 grid gap-2">
-        {MORE_ACTIVITIES.map((item) => (
-          <li key={item}>{item}</li>
         ))}
       </ul>
     </section>
