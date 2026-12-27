@@ -228,6 +228,7 @@ export const SKILL_FILTERS = [
 ];
 
 export const ACTIVITIES = [
+  { src: image('saf'), title: 'Sukan Antara Fakulti (SAF) 2026', detail: 'Bronze with my faculty’s basketball team, UTeM', alt: 'The faculty basketball team wearing their bronze medals and holding the FTKEK flag', ratio: 'aspect-[4/3]' },
   { src: image('ncbl'), title: 'National Community Basketball League', detail: 'Champion, 2022', alt: 'Players contesting the ball in a National Community Basketball League game', ratio: 'aspect-[2/3]' },
   { src: image('exchange-sriwijaya'), title: 'Universitas Sriwijaya, Indonesia', detail: 'One-semester exchange', alt: 'Najmi in traditional dress in front of the Sriwijaya sign', ratio: 'aspect-[3/2]' },
   { src: image('ssl'), title: 'Supersports League', detail: 'First Runner-Up, 2023', alt: 'The basketball team holding their medals and trophy', ratio: 'aspect-[4/3]' },
@@ -237,7 +238,6 @@ export const ACTIVITIES = [
 
 export const MORE_ACTIVITIES = [
   'Hari Sukan Negara 3-on-3 basketball champion for Perlis, 2021',
-  'Bronze medal with the faculty basketball team at UTeM, 2026',
   'Volunteer at COVID-19 vaccination centres, Ministry of Health Malaysia, Jun to Oct 2021',
 ];
 
