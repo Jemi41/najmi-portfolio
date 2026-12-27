@@ -10,7 +10,7 @@ export const PROFILE = {
   intro:
     'I’m a final-year Computer Engineering student at Universiti Teknikal Malaysia Melaka (UTeM). I build computer vision, web and IoT systems, and I’ve led two award-winning project teams.',
   seeking:
-    'I finish in January 2027 and I’m looking for a graduate role in AI, data analysis or semiconductor engineering.',
+    'I finish in January 2027 and I’m looking for a graduate role in AI, data analysis or any area of electronic engineering.',
 };
 
 export const image = (name) => `${import.meta.env.BASE_URL}images/${name}.webp`;
