@@ -230,6 +230,7 @@ export const SKILL_FILTERS = [
 ];
 
 export const ACTIVITIES = [
+  { src: image('usys'), title: 'IEEE Underwater System Technology Conference (USYS) 2026', detail: 'Secretariat at Universiti Sains Malaysia (USM), Penang, 19 to 20 Dec 2026', alt: 'Three people giving a thumbs up behind a UTeM table of underwater robots', ratio: 'aspect-square' },
   { src: image('saf'), title: 'Sukan Antara Fakulti (SAF) 2026', detail: 'Bronze with my faculty’s basketball team, UTeM', alt: 'The faculty basketball team wearing their bronze medals and holding the FTKEK flag', ratio: 'aspect-[4/3]' },
   { src: image('ncbl'), title: 'National Community Basketball League', detail: 'Champion, 2022', alt: 'Players contesting the ball in a National Community Basketball League game', ratio: 'aspect-[2/3]' },
   { src: image('exchange-sriwijaya'), title: 'Universitas Sriwijaya, Indonesia', detail: 'One-semester exchange', alt: 'Najmi in traditional dress in front of the Sriwijaya sign', ratio: 'aspect-[3/2]' },
