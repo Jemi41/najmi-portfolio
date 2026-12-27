@@ -29,7 +29,6 @@ export const PROJECTS = [
     ],
     stack: ['YOLO', 'ONNX Runtime', 'Python', 'Flask', 'React.js'],
     repo: 'https://github.com/Jemi41/automated-retail-checkout',
-    videos: ['rT3YhcjNDU8', 'L5VmM5DewWI'],
     shots: [
       { src: image('checkout-scan'), alt: 'The real checkout detecting a loaf of bread and adding it to the bill', caption: 'Detecting a loaf of bread' },
       { src: image('checkout-kiosk'), alt: 'The checkout kiosk screen with an empty cart', caption: 'Kiosk screen' },
@@ -48,6 +47,7 @@ export const PROJECTS = [
     ],
     stack: ['ESP32', 'RFID', 'Python', 'Flask', 'Database'],
     repo: 'https://github.com/Jemi41/TEJA-RFID-Attendance-System',
+    videos: ['rT3YhcjNDU8', 'L5VmM5DewWI'],
     shots: [
       { src: image('teja-timetable'), alt: 'TEJA classroom booking form and weekly timetable', caption: 'Classroom booking and timetable' },
     ],
