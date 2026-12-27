@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Cpu, Database, Nfc, Server } from 'lucide-react';
+import useInView from '../../lib/useInView';
 
 const CARDS = ['You', 'Classmate A', 'Classmate B'];
 const STAGES = [
@@ -11,16 +12,18 @@ const STAGES = [
 const STEP_MS = 420;
 
 export default function AttendanceDemo() {
+  const [ref, seen] = useInView(0.5);
   const [tapped, setTapped] = useState(null);
   const [stage, setStage] = useState(-1);
   const [log, setLog] = useState([]);
   const [notice, setNotice] = useState('');
   const timer = useRef();
+  const touched = useRef(false);
 
   useEffect(() => () => clearInterval(timer.current), []);
 
   const tap = (name) => {
-    if (tapped) return;
+    clearInterval(timer.current);
     setTapped(name);
     setNotice('');
     setStage(0);
@@ -43,15 +46,27 @@ export default function AttendanceDemo() {
     }, STEP_MS);
   };
 
+  // Tap one card when the demo first appears, to show what it does.
+  useEffect(() => {
+    if (seen && !touched.current) tap('Classmate A');
+  }, [seen]);
+
+  // A visitor's tap takes over from the automatic one, but waits for their own to finish.
+  const onTap = (name) => {
+    if (tapped && touched.current) return;
+    touched.current = true;
+    tap(name);
+  };
+
   return (
-    <div className="demo">
+    <div ref={ref} className="demo">
       <p className="font-semibold">Tap a student card</p>
       <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
         {CARDS.map((name) => (
           <button
             key={name}
             type="button"
-            onClick={() => tap(name)}
+            onClick={() => onTap(name)}
             className={`flex aspect-[1.6] flex-col justify-between rounded-xl bg-cloth p-3 text-left text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 sm:p-4 sm:text-base ${
               tapped === name ? 'translate-y-3 ring-4 ring-gold hover:translate-y-3' : ''
             }`}
@@ -62,7 +77,7 @@ export default function AttendanceDemo() {
         ))}
       </div>
 
-      <ol className="mt-6 grid grid-cols-4 rounded-xl bg-silk px-2 py-5">
+      <ol className="mt-5 grid grid-cols-4 rounded-xl bg-silk px-2 py-4">
         {STAGES.map(({ label, icon: Icon }, i) => (
           <li key={label} className="relative text-center text-xs font-medium sm:text-sm">
             {i > 0 && (
@@ -82,7 +97,7 @@ export default function AttendanceDemo() {
         ))}
       </ol>
 
-      <div className="mt-3 min-h-44 rounded-xl bg-white p-4" aria-live="polite">
+      <div className="mt-3 min-h-36 rounded-xl bg-white p-4" aria-live="polite">
         <p className="font-semibold">Attendance log</p>
         {log.length === 0 && <p className="mt-2 text-muted">No one has tapped in yet.</p>}
         <ul className="mt-2 grid gap-1">

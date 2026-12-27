@@ -20,7 +20,8 @@ export const PROJECTS = [
     id: 'checkout',
     title: 'Automated Retail Checkout',
     role: 'Project Leader, 2026',
-    award: 'Gold Award and Social Impact Award, Vision Showcase 2026 (UTeM)',
+    awards: [{ title: 'Gold Award', metal: 'gold' }, { title: 'Social Impact Award', metal: 'gold' }],
+    awardedAt: 'Vision Showcase 2026 (UTeM)',
     summary:
       'A checkout that recognises items by sight, with no barcode scanning. I led the team that built it.',
     points: [
@@ -38,7 +39,8 @@ export const PROJECTS = [
     id: 'teja',
     title: 'TEJA: Smart RFID Attendance Portal',
     role: 'Project Leader',
-    award: 'Bronze Award, Integrated Design Project',
+    awards: [{ title: 'Bronze Award', metal: 'bronze' }],
+    awardedAt: 'Integrated Design Project',
     summary:
       'Students tap a card and their attendance shows up in the portal. I led the team that built it.',
     points: [

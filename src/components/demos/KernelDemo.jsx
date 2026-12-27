@@ -128,9 +128,8 @@ export default function KernelDemo() {
         </figure>
       </div>
       <p className="mt-4 text-[0.95rem] leading-relaxed">
-        The white square is a 3 by 3 filter. It multiplies the nine pixels under it by nine weights and adds them up. The
-        weights here are fixed; a CNN learns its own from
-        examples, then combines what many filters find to predict the motif’s class.
+        The white square is a 3 by 3 filter with fixed weights. A CNN learns its own filters from examples, then combines
+        what they find to predict the motif’s class.
       </p>
     </div>
   );

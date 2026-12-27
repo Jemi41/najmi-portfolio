@@ -12,6 +12,7 @@ export default {
         deep: 'rgb(var(--deep) / <alpha-value>)',
         tint: 'rgb(var(--tint) / <alpha-value>)',
         gold: '#e6b84f',
+        bronze: '#d79a6b',
         silk: '#fbf9fc',
         ink: '#211a24',
         muted: '#5f5663',

@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Award, Github, Play } from 'lucide-react';
+import { ChevronDown, Github, Play } from 'lucide-react';
+import Awards from './Awards';
 import CheckoutDemo from './demos/CheckoutDemo';
 import AttendanceDemo from './demos/AttendanceDemo';
 import KernelDemo from './demos/KernelDemo';
 import useInView from '../lib/useInView';
+import useMediaQuery from '../lib/useMediaQuery';
 import { PROJECTS } from '../data/resume';
 
 const DEMOS = { checkout: CheckoutDemo, teja: AttendanceDemo, songket: KernelDemo };
@@ -60,6 +62,101 @@ function Steps({ steps }) {
   );
 }
 
+// What was built and with what.
+function Facts({ project }) {
+  return (
+    <>
+      {project.points.length > 0 && (
+        <ul className="mt-4 grid gap-2.5 leading-relaxed text-muted">
+          {project.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
+      {project.lists?.map((list) => (
+        <div key={list.title} className="mt-6">
+          <h4 className="font-bold">{list.title}</h4>
+          <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
+            {list.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p className="mt-5 font-medium">{project.stack.join(', ')}</p>
+    </>
+  );
+}
+
+function Shots({ shots }) {
+  const single = shots.length === 1;
+  return (
+    <div className="mt-5 grid grid-cols-2 gap-4">
+      {shots.map((shot) => (
+        <figure key={shot.src} className={single ? 'col-span-2' : ''}>
+          <a href={shot.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg border border-cloth/15">
+            <img src={shot.src} alt={shot.alt} loading="lazy" className={`w-full object-cover object-top ${single ? 'aspect-[16/9]' : 'aspect-[4/3]'}`} />
+          </a>
+          <figcaption className="mt-2 text-sm text-muted">{shot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+// Wide screens show everything side by side. Smaller ones start with the
+// summary and the demo, and keep the rest behind "Show details".
+function Project({ project }) {
+  const wide = useMediaQuery('(min-width: 1024px)');
+  const [open, setOpen] = useState(false);
+  const Demo = DEMOS[project.id];
+  return (
+    <article id={project.id} className="mt-16 grid gap-8 sm:mt-24 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-14">
+      <div className="min-w-0 lg:sticky lg:top-24">
+        <h3 className="wide text-balance text-2xl font-bold leading-tight sm:text-3xl">{project.title}</h3>
+        <p className="mt-2 text-muted">{project.role}</p>
+        {project.awards && <Awards awards={project.awards} event={project.awardedAt} />}
+        <p className="mt-5 text-lg leading-relaxed">{project.summary}</p>
+        {wide && <Facts project={project} />}
+        {project.repo && (
+          <a href={project.repo} target="_blank" rel="noreferrer" className="link mt-5 inline-flex items-center gap-2">
+            <Github size={18} aria-hidden="true" /> Code on GitHub
+          </a>
+        )}
+        {project.videos && <Videos ids={project.videos} title={project.title} />}
+      </div>
+
+      <div className="min-w-0">
+        {wide && project.steps && <Steps steps={project.steps} />}
+        <Demo />
+        {wide ? (
+          <Shots shots={project.shots} />
+        ) : (
+          <>
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-cloth/30 py-3 font-semibold text-cloth transition-colors hover:border-cloth"
+            >
+              {open ? 'Hide details' : 'Show details'}
+              <span className="sr-only"> of {project.title}</span>
+              <ChevronDown size={18} aria-hidden="true" className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+            </button>
+            {open && (
+              <div className="menu-in">
+                <Facts project={project} />
+                {project.steps && <div className="mt-6"><Steps steps={project.steps} /></div>}
+                <Shots shots={project.shots} />
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="projects" className="shell py-20 sm:py-28">
@@ -69,67 +166,9 @@ export default function Projects() {
         systems.
       </p>
 
-      {PROJECTS.map((project) => {
-        const Demo = DEMOS[project.id];
-        return (
-          <article
-            key={project.id}
-            id={project.id}
-            className="mt-16 grid gap-8 sm:mt-24 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-14"
-          >
-            <div className="min-w-0 lg:sticky lg:top-24">
-              <h3 className="wide text-balance text-2xl font-bold leading-tight sm:text-3xl">{project.title}</h3>
-              <p className="mt-2 text-muted">{project.role}</p>
-              {project.award && (
-                <p className="mt-4 flex gap-2.5 font-semibold text-cloth">
-                  <Award size={22} className="mt-0.5 shrink-0" aria-hidden="true" />
-                  {project.award}
-                </p>
-              )}
-              <p className="mt-5 text-lg leading-relaxed">{project.summary}</p>
-              {project.points.length > 0 && (
-                <ul className="mt-4 grid gap-2.5 leading-relaxed text-muted">
-                  {project.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              )}
-              {project.lists?.map((list) => (
-                <div key={list.title} className="mt-6">
-                  <h4 className="font-bold">{list.title}</h4>
-                  <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
-                    {list.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              <p className="mt-5 font-medium">{project.stack.join(', ')}</p>
-              {project.repo && (
-                <a href={project.repo} target="_blank" rel="noreferrer" className="link mt-5 inline-flex items-center gap-2">
-                  <Github size={18} aria-hidden="true" /> Code on GitHub
-                </a>
-              )}
-              {project.videos && <Videos ids={project.videos} title={project.title} />}
-            </div>
-
-            <div className="min-w-0">
-              {project.steps && <Steps steps={project.steps} />}
-              <Demo />
-              <div className="mt-5 grid grid-cols-2 gap-4">
-                {project.shots.map((shot) => (
-                  <figure key={shot.src} className={project.shots.length === 1 ? 'col-span-2' : ''}>
-                    <a href={shot.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg border border-cloth/15">
-                      <img src={shot.src} alt={shot.alt} loading="lazy" className={`w-full object-cover object-top ${project.shots.length === 1 ? 'aspect-[16/9]' : 'aspect-[4/3]'}`} />
-                    </a>
-                    <figcaption className="mt-2 text-sm text-muted">{shot.caption}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </article>
-        );
-      })}
+      {PROJECTS.map((project) => (
+        <Project key={project.id} project={project} />
+      ))}
     </section>
   );
 }

@@ -106,11 +106,11 @@ export default function CheckoutDemo() {
       </div>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-deep sm:aspect-auto sm:min-h-64">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-deep sm:aspect-auto sm:min-h-64">
           {scan ? (
             <div key={scan.key} className="absolute inset-0 grid place-items-center">
               <div className="relative">
-                <Art item={scan.item} className="h-40 w-40" />
+                <Art item={scan.item} className="h-32 w-32 sm:h-40 sm:w-40" />
                 {scan.state === 'found' && (
                   <div className="box-in absolute -inset-1 rounded border-[3px] border-gold">
                     <span className="absolute -top-[3px] left-[-3px] -translate-y-full whitespace-nowrap bg-gold px-2 py-0.5 text-sm font-semibold text-ink">
@@ -126,7 +126,7 @@ export default function CheckoutDemo() {
           )}
         </div>
 
-        <div className="flex min-h-64 flex-col rounded-xl bg-white p-4" aria-live="polite">
+        <div className="flex min-h-32 flex-col rounded-xl bg-white p-4 sm:min-h-64" aria-live="polite">
           <ul className="grid gap-1.5">
             {bill.map((item) => (
               <li key={item.key} className="row-in flex justify-between rounded tabular-nums">

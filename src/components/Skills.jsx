@@ -27,7 +27,7 @@ export default function Skills() {
           <div key={group} className="grid gap-2 md:grid-cols-[13rem_1fr] md:gap-8">
             <dt className="font-medium text-muted md:pt-1.5">{group}</dt>
             <dd>
-              <ul className="wide -ml-2 flex flex-wrap gap-x-2 gap-y-1 text-lg font-semibold sm:text-2xl">
+              <ul className="wide -ml-2 flex flex-wrap gap-x-2 gap-y-0.5 text-base font-semibold sm:text-2xl">
                 {items.map((skill) => {
                   const on = filter && skill.used?.includes(filter);
                   return (

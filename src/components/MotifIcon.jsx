@@ -1,7 +1,7 @@
 import { SIZE } from '../lib/songket';
 
 // A single motif drawn as SVG, for buttons.
-export default function MotifIcon({ motif, className = '' }) {
+export default function MotifIcon({ motif, className = '', ...rest }) {
   const cells = [];
   for (let y = 0; y < SIZE; y++) {
     for (let x = 0; x < SIZE; x++) {
@@ -9,7 +9,7 @@ export default function MotifIcon({ motif, className = '' }) {
     }
   }
   return (
-    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className={className} aria-hidden="true">
+    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className={className} aria-hidden="true" {...rest}>
       <path d={cells.join('')} fill="currentColor" />
     </svg>
   );
