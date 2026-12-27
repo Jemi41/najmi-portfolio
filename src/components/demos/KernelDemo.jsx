@@ -1,20 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import MotifIcon from '../MotifIcon';
 import useInView from '../../lib/useInView';
-import { MOTIFS, getMotif, reducedMotion } from '../../lib/songket';
+import { MOTIFS, SIZE, getMotif, reducedMotion } from '../../lib/songket';
 
 const FILTERS = [
   { id: 'vertical', name: 'Vertical edges', k: [-1, 0, 1, -2, 0, 2, -1, 0, 1] },
   { id: 'horizontal', name: 'Horizontal edges', k: [-1, -2, -1, 0, 0, 0, 1, 2, 1] },
   { id: 'outline', name: 'Outlines', k: [-1, -1, -1, -1, 8, -1, -1, -1, -1] },
 ];
-const N = 23; // 21-cell motif with a one-cell margin
+const N = SIZE + 2; // the motif with a one-cell margin
 const PX = 12;
 const CELLS_PER_FRAME = 5;
 
 export default function KernelDemo() {
   const [ref, seen] = useInView(0.5);
-  const [motifId, setMotifId] = useState('pecah-lapan');
+  const [motifId, setMotifId] = useState('bunga-pecah-lapan');
   const [filterId, setFilterId] = useState('vertical');
   const inputRef = useRef(null);
   const outputRef = useRef(null);
@@ -94,19 +94,18 @@ export default function KernelDemo() {
 
   return (
     <div ref={ref} className="demo">
-      <p className="font-semibold">See a motif the way a CNN’s first layer does</p>
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <p className="text-balance font-semibold">See a motif the way a CNN’s first layer does</p>
+      <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-8">
         {MOTIFS.map((m) => (
           <button
             key={m.id}
             type="button"
-            aria-label={m.name}
-            title={m.name}
             aria-pressed={m.id === motifId}
             onClick={() => setMotifId(m.id)}
-            className="rounded-lg border border-cloth/30 bg-silk p-1.5 text-cloth transition-colors hover:border-cloth aria-pressed:bg-cloth aria-pressed:text-gold"
+            className="rounded-lg border border-cloth/30 bg-silk px-1 py-2 text-xs font-medium leading-tight text-cloth transition-colors hover:border-cloth aria-pressed:bg-cloth aria-pressed:text-gold"
           >
-            <MotifIcon motif={m} className="h-7 w-7" />
+            <MotifIcon motif={m} className="mx-auto mb-1.5 h-9 w-9" />
+            {m.name}
           </button>
         ))}
       </div>
@@ -121,7 +120,7 @@ export default function KernelDemo() {
       <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
         <figure>
           <canvas ref={inputRef} width={N * PX} height={N * PX} onPointerMove={move} onPointerDown={move} className="w-full cursor-crosshair rounded-lg bg-deep" role="img" aria-label={`${motif.name} motif as pixels`} />
-          <figcaption className="mt-2 text-sm text-muted">The motif. Move over it to steer the filter.</figcaption>
+          <figcaption className="mt-2 text-sm text-muted">{motif.name}. Touch or point at it to steer the filter.</figcaption>
         </figure>
         <figure>
           <canvas ref={outputRef} width={N * PX} height={N * PX} className="w-full rounded-lg bg-deep" role="img" aria-label={`${filter.name} found in the motif`} />

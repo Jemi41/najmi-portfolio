@@ -9,7 +9,7 @@ import Activities from './components/Activities';
 import Contact from './components/Contact';
 
 export default function App() {
-  const [motif, setMotif] = useState('pecah-lapan');
+  const [motif, setMotif] = useState('bunga-pecah-lapan');
   const [cloth, setCloth] = useState('mulberry');
 
   useEffect(() => {

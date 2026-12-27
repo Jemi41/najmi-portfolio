@@ -70,7 +70,7 @@ export const PROJECTS = [
       },
     ],
     steps: [
-      { title: 'Collect', detail: 'I gathered every image myself, from Terengganu Songket and Pasar Payang.' },
+      { title: 'Collect', detail: 'I gathered every image myself, from the company Terengganu Songket and from Pasar Payang.' },
       { title: 'Verify', detail: 'Lembaga Muzium Negeri Terengganu, the state museum board, verified the dataset.' },
       { title: 'Prepare', detail: 'Preprocessing, augmentation and masking get the images ready for training.' },
       { title: 'Train', detail: 'The same task is trained on five different CNN architectures.' },

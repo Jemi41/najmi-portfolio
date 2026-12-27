@@ -65,11 +65,11 @@ export default function Hero({ motif, onMotif, cloth, onCloth }) {
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <p className="max-w-md text-[0.95rem] leading-snug">
             This is songket, the gold-thread cloth of my home state, Terengganu. You’re looking at{' '}
-            <strong className="text-gold">{chosen.name.toLowerCase()}</strong>, the {chosen.meaning}. Pick another
+            <strong className="text-gold">{chosen.name}</strong>, the {chosen.meaning}. Pick another
             motif to weave it again.
           </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <div role="group" aria-label="Motif" className="flex gap-2">
+            <div role="group" aria-label="Motif" className="grid w-fit grid-cols-4 gap-2 sm:grid-cols-8">
               {MOTIFS.map((m) => (
                 <button
                   key={m.id}
@@ -80,7 +80,7 @@ export default function Hero({ motif, onMotif, cloth, onCloth }) {
                   title={m.name}
                   className="rounded-lg border border-white/25 p-2 text-gold transition-colors hover:border-gold aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ink"
                 >
-                  <MotifIcon motif={m} className="h-8 w-8" />
+                  <MotifIcon motif={m} className="h-7 w-7" />
                 </button>
               ))}
             </div>

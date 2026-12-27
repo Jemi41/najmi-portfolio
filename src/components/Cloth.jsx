@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { border, getMotif, reducedMotion, scattered } from '../lib/songket';
+import { BORDER_ROWS, border, getMotif, reducedMotion, scattered } from '../lib/songket';
 
 const CELL = 6;
 const GOLD = [230, 184, 79];
@@ -28,12 +28,11 @@ export default function Cloth({ motif, panel = 1, edge = true, className = '' })
 
     // Strength of the gold at a cell, or 0 where only the cloth shows.
     const strength = (x, y) => {
-      const borderRows = edge ? 19 : 0;
       const fromBottom = rows - y;
-      if (edge && fromBottom <= borderRows) {
-        return border(x, borderRows - fromBottom, borderRows - 1) ? 0.95 : 0;
+      if (edge && fromBottom <= BORDER_ROWS) {
+        return border(x, BORDER_ROWS - fromBottom) ? 0.95 : 0;
       }
-      if (edge && fromBottom <= borderRows + 3) return fromBottom === borderRows + 2 ? 0.8 : 0;
+      if (edge && fromBottom <= BORDER_ROWS + 3) return fromBottom === BORDER_ROWS + 2 ? 0.8 : 0;
       if (x >= panelStart) {
         const fromPanel = x - panelStart;
         if (panelStart > 0 && fromPanel < 5) return fromPanel === 0 || fromPanel === 3 ? 0.8 : 0;
