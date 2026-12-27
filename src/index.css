@@ -95,6 +95,19 @@
   }
 }
 
+/* Menus drop open from the top edge. */
+.menu-in {
+  animation: menu-in 0.25s ease-out;
+}
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 /* Checkout demo */
 .scan-line {
   animation: scan 0.8s ease-in-out;
