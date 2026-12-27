@@ -28,7 +28,7 @@ export const PROJECTS = [
       'The model is integrated with a Python Flask backend and a React.js frontend.',
     ],
     stack: ['YOLO', 'ONNX Runtime', 'Python', 'Flask', 'React.js'],
-    repo: 'https://github.com/Jemi41/automated-retail-checkout',
+    // Add `repo: 'https://github.com/…'` here once the code is public.
     shots: [
       { src: image('checkout-scan'), alt: 'The real checkout detecting a loaf of bread and adding it to the bill', caption: 'Detecting a loaf of bread' },
       { src: image('checkout-kiosk'), alt: 'The checkout kiosk screen with an empty cart', caption: 'Kiosk screen' },

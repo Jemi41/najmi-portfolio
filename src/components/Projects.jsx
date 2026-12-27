@@ -65,9 +65,11 @@ export default function Projects() {
                 ))}
               </ul>
               <p className="mt-5 font-medium">{project.stack.join(', ')}</p>
-              <a href={project.repo} target="_blank" rel="noreferrer" className="link mt-5 inline-flex items-center gap-2">
-                <Github size={18} aria-hidden="true" /> Code on GitHub
-              </a>
+              {project.repo && (
+                <a href={project.repo} target="_blank" rel="noreferrer" className="link mt-5 inline-flex items-center gap-2">
+                  <Github size={18} aria-hidden="true" /> Code on GitHub
+                </a>
+              )}
               {project.videos && <Videos ids={project.videos} title={project.title} />}
             </div>
 
