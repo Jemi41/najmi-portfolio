@@ -57,9 +57,24 @@ export const PROJECTS = [
     title: 'Songket-AI',
     role: 'Final Year Project, in progress',
     summary:
-      'A deep learning image classifier that learns to recognise the motifs in Malaysian songket, the gold-thread textile this page is woven from.',
-    points: [
-      'It uses a convolutional neural network (CNN), which finds edges first, then builds them up into shapes and motifs.',
+      'A deep learning image classifier that looks at a piece of Terengganu songket and names its motif. I built the dataset myself and trained five CNN architectures on it.',
+    points: [],
+    lists: [
+      {
+        title: 'Eight motifs it learns',
+        items: ['Bunga Cermai', 'Biji Peria', 'Tampuk Manggis', 'Bunga Pecah Empat', 'Bunga Pecah Lapan', 'Pucuk Rebung', 'Bunga Tanjung', 'Bunga Cendawan'],
+      },
+      {
+        title: 'Five architectures trained',
+        items: ['MobileNetV2', 'ResNet50V2', 'InceptionV3', 'DenseNet121', 'EfficientNetB0'],
+      },
+    ],
+    steps: [
+      { title: 'Collect', detail: 'I gathered every image myself, from Terengganu Songket and Pasar Payang.' },
+      { title: 'Verify', detail: 'Lembaga Muzium Negeri Terengganu, the state museum board, verified the dataset.' },
+      { title: 'Prepare', detail: 'Preprocessing, augmentation and masking get the images ready for training.' },
+      { title: 'Train', detail: 'The same task is trained on five different CNN architectures.' },
+      { title: 'Predict', detail: 'Given a songket image, the model predicts which of the eight motifs it shows.' },
     ],
     stack: ['CNN', 'Deep Learning', 'Computer Vision'],
     repo: 'https://github.com/Jemi41/Songket-AI',

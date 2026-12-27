@@ -10,6 +10,13 @@ function pecahLapan(dx, dy) {
   return v >= 1 && v <= 4 && u > v && u <= v + 4;
 }
 
+// Four-petalled flower, petals on the diagonals
+function pecahEmpat(dx, dy) {
+  if (dx === 0 && dy === 0) return true;
+  if (dx === 0 || dy === 0) return false;
+  return Math.hypot(dx, dy) <= 9.5 * Math.abs(Math.sin(2 * Math.atan2(dy, dx)));
+}
+
 // Mangosteen calyx: a lobed ring around a small cross
 function tampukManggis(dx, dy) {
   const r = Math.hypot(dx, dy);
@@ -71,14 +78,17 @@ export const MOTIFS = [
     },
   },
   {
-    id: 'siku-keluang',
-    name: 'Siku keluang',
-    meaning: 'flying fox elbow',
+    id: 'pecah-empat',
+    name: 'Bunga pecah empat',
+    meaning: 'four-petalled flower',
     size: 21,
-    single: (x, y) => mod(y + Math.abs(mod(x, 10) - 5), 7) < 3,
+    single: (x, y) => pecahEmpat(x - 10, y - 10),
     dense(x, y) {
-      const band = mod(y + Math.abs(mod(x, 24) - 12), 14);
-      return band < 3 || band === 6;
+      const cx = mod(x, 22) - 11;
+      const cy = mod(y, 22) - 11;
+      const ox = mod(x + 11, 22) - 11;
+      const oy = mod(y + 11, 22) - 11;
+      return pecahEmpat(cx, cy) || (diamond(ox, oy, 3) && !diamond(ox, oy, 1));
     },
   },
 ];

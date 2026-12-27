@@ -135,6 +135,14 @@
 .is-seen .thread {
   transform: scaleX(1);
 }
+.thread-down {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s ease-out;
+}
+.is-seen .thread-down {
+  transform: scaleY(1);
+}
 .flash {
   animation: flash 1.6s ease-out;
 }

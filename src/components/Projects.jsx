@@ -3,6 +3,7 @@ import { Award, Github, Play } from 'lucide-react';
 import CheckoutDemo from './demos/CheckoutDemo';
 import AttendanceDemo from './demos/AttendanceDemo';
 import KernelDemo from './demos/KernelDemo';
+import useInView from '../lib/useInView';
 import { PROJECTS } from '../data/resume';
 
 const DEMOS = { checkout: CheckoutDemo, teja: AttendanceDemo, songket: KernelDemo };
@@ -29,6 +30,33 @@ function Videos({ ids, title }) {
         />
       )}
     </div>
+  );
+}
+
+// How the project works, in order. The gold thread runs through each step as it comes into view.
+function Steps({ steps }) {
+  const [ref, seen] = useInView(0.3);
+  return (
+    <ol ref={ref} className={`mb-5 rounded-2xl bg-cloth p-5 text-white transition-colors duration-700 sm:p-7 ${seen ? 'is-seen' : ''}`}>
+      {steps.map((step, i) => (
+        <li key={step.title} className="relative grid grid-cols-[2.25rem_1fr] gap-4 pb-5 last:pb-0">
+          {i < steps.length - 1 && (
+            <span
+              aria-hidden="true"
+              className="thread-down absolute bottom-0 left-[1.0625rem] top-9 w-0.5 bg-gold"
+              style={{ transitionDelay: `${i * 260}ms` }}
+            />
+          )}
+          <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-gold font-bold text-ink">
+            {i + 1}
+          </span>
+          <p className="pt-1 leading-relaxed">
+            <strong className="block text-lg leading-snug text-gold">{step.title}</strong>
+            {step.detail}
+          </p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -59,11 +87,23 @@ export default function Projects() {
                 </p>
               )}
               <p className="mt-5 text-lg leading-relaxed">{project.summary}</p>
-              <ul className="mt-4 grid gap-2.5 leading-relaxed text-muted">
-                {project.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              {project.points.length > 0 && (
+                <ul className="mt-4 grid gap-2.5 leading-relaxed text-muted">
+                  {project.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              )}
+              {project.lists?.map((list) => (
+                <div key={list.title} className="mt-6">
+                  <h4 className="font-bold">{list.title}</h4>
+                  <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
+                    {list.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
               <p className="mt-5 font-medium">{project.stack.join(', ')}</p>
               {project.repo && (
                 <a href={project.repo} target="_blank" rel="noreferrer" className="link mt-5 inline-flex items-center gap-2">
@@ -74,6 +114,7 @@ export default function Projects() {
             </div>
 
             <div className="min-w-0">
+              {project.steps && <Steps steps={project.steps} />}
               <Demo />
               <div className="mt-5 grid grid-cols-2 gap-4">
                 {project.shots.map((shot) => (
